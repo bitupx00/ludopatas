@@ -11,3 +11,192 @@ body {
   background: #0f172a;
   color: #e2e8f0;
 }
+
+/* ── Board CSS Variables ─────────────────────────────────────── */
+:root {
+  --board-bg: #e8ecf0;
+  --board-border: #2d1b69;
+  --board-cell: #ffffff;
+  --board-line: #bfc5cd;
+  --piece-size: clamp(28px, 7.5vmin, 44px);
+
+  /* 6-player palette */
+  --color-red: #f0405c;
+  --color-celeste: #38bdf8;
+  --color-blue: #3d7bfa;
+  --color-gold: #f5a415;
+  --color-purple: #a855f7;
+  --color-green: #26c165;
+}
+
+/* ── Dice 3D CSS (Ludo Club style) ──────────────────────────── */
+
+.mini-dice {
+  width: clamp(20px, 5.5vmin, 26px);
+  height: clamp(20px, 5.5vmin, 26px);
+  border-radius: 22%;
+  background: radial-gradient(circle at 30% 25%, #fff 0%, #f3eee2 55%, #ddd3bd 100%);
+  border: 1.5px solid rgba(120, 100, 60, 0.3);
+  box-shadow: 0 2px 6px rgba(18, 8, 60, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mini-dice--rolling {
+  animation: pulse-glow 0.7s ease-in-out infinite;
+}
+.mini-dice-icon {
+  font-size: clamp(11px, 3vmin, 14px);
+  line-height: 1;
+}
+.mini-dice-face {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  place-items: center;
+  padding: 14%;
+}
+.mini-dice-pip {
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+  background: #4534b8;
+}
+.mini-dice-pip--off {
+  visibility: hidden;
+}
+
+.dice3d-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.dice3d {
+  --d3-size: clamp(58px, 16vmin, 86px);
+  --d3-half: calc(var(--d3-size) / 2);
+  position: relative;
+  width: var(--d3-size);
+  height: var(--d3-size);
+  perspective: calc(var(--d3-size) * 5);
+  background: transparent;
+  border: none;
+  cursor: default;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 10px 14px rgba(20, 8, 60, 0.45));
+}
+.dice3d--ready {
+  cursor: pointer;
+  animation: dice-nudge 1.6s ease-in-out infinite;
+}
+@keyframes dice-nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.d3-cube {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.2, 0.75, 0.3, 1.1);
+}
+.d3-face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  place-items: center;
+  padding: 16%;
+  border-radius: 18%;
+  background: radial-gradient(circle at 30% 25%, #fff 0%, #f3eee2 55%, #ddd3bd 100%);
+  border: 1px solid rgba(120, 100, 60, 0.25);
+  box-shadow: inset 0 0 10px rgba(120, 100, 60, 0.18);
+  backface-visibility: hidden;
+}
+.d3-pip {
+  width: 72%;
+  height: 72%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #6b5cf0 0%, #4534b8 70%, #32247e 100%);
+  box-shadow: inset 0 -1px 2px rgba(0, 0, 0, 0.35), 0 1px 1px rgba(255, 255, 255, 0.6);
+}
+.d3-pip--off {
+  visibility: hidden;
+}
+.dice3d-ring {
+  position: absolute;
+  inset: -9px;
+  border-radius: 26%;
+  border: 3px solid rgba(255, 214, 90, 0.85);
+  pointer-events: none;
+  animation: pulse-ring 1.4s ease-in-out infinite;
+}
+@keyframes pulse-ring {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.08); opacity: 0.6; }
+}
+.dice3d-label-slot {
+  min-height: 22px;
+  display: flex;
+  align-items: center;
+}
+.dice3d-label {
+  font-family: "Inter", sans-serif;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #ffd65a;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+.dice3d-label--muted {
+  color: #94a3b8;
+}
+
+/* ── Piece CSS ──────────────────────────────────────────────── */
+
+.piece-slot {
+  pointer-events: none;
+}
+.piece-offset {
+  position: relative;
+  width: 0;
+  height: 0;
+}
+.piece {
+  pointer-events: auto;
+  position: relative;
+  width: clamp(28px, 7.5vmin, 44px);
+  height: clamp(35px, 9.4vmin, 55px);
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: default;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.piece-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.piece--movable {
+  cursor: pointer;
+  filter: drop-shadow(0 0 8px rgba(255, 214, 90, 0.85));
+  animation: piece-glow 1s ease-in-out infinite;
+}
+@keyframes piece-glow {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(255, 214, 90, 0.85)); }
+  50% { filter: drop-shadow(0 0 16px rgba(255, 214, 90, 1)); }
+}
+.piece--traveling {
+  filter: none !important;
+  animation: none !important;
+}
+.piece--finished {
+  opacity: 0.5;
+  filter: grayscale(0.6);
+}

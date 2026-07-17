@@ -1,0 +1,286 @@
+/* ===== Board Styles — flat white grid, Ludo Club look ===== */
+
+.board-container {
+  position: relative;
+  width: min(100vw - 8px, 58svh, 560px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  flex-shrink: 0;
+}
+
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  grid-template-rows: repeat(15, 1fr);
+  width: 100%;
+  height: 100%;
+  background: var(--board-bg);
+  border-radius: 3.6%;
+  border: 3px solid var(--board-border);
+  overflow: hidden;
+  position: relative;
+  box-shadow:
+    0 18px 40px rgba(18, 8, 60, 0.45),
+    0 4px 10px rgba(18, 8, 60, 0.3);
+}
+
+/* ── Corner home bases (6x6 blocks) ─────────────────────────────── */
+.home-base {
+  position: absolute;
+  width: 40%;
+  height: 40%;
+  z-index: 1;
+  padding: 7%;
+}
+
+.home-base-pad {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  border-radius: 14%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+.home-base-slot {
+  position: absolute;
+  width: 9%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #ccd2da;
+  box-shadow: inset 0 2px 4px rgba(40, 50, 70, 0.25);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Ludo Club: the waiting circles are neutral gray for every color */
+.home-base-slot--red,
+.home-base-slot--blue,
+.home-base-slot--green,
+.home-base-slot--gold,
+.home-base-slot--celeste,
+.home-base-slot--purple {
+  border: none;
+}
+
+/* ── Path squares ───────────────────────────────────────────────── */
+.board-square {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: var(--board-cell);
+  box-shadow: inset 0 0 0 0.5px var(--board-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.board-square--entry {
+  box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+}
+
+/* Flat, saturated color cells — Ludo Club look */
+.board-square--red     { background: var(--color-red); }
+.board-square--green   { background: var(--color-green); }
+.board-square--gold    { background: var(--color-gold); }
+.board-square--blue    { background: var(--color-blue); }
+.board-square--celeste { background: var(--color-celeste); }
+.board-square--purple  { background: var(--color-purple); }
+
+.board-entry-arrow {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: min(3.4vmin, 18px);
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+}
+
+/* Pre-goal safe cells (Ludo Club): gray cell with a WHITE star */
+.board-square--safe {
+  background: #c9ced6;
+}
+.board-safe-star {
+  width: 96%;
+  height: 96%;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(160, 110, 10, 0.3));
+}
+
+/* ── Home stretch (colored lanes to the center) ─────────────────── */
+.board-square--hs {
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.55);
+}
+/* Flat colored lanes (Ludo Club) */
+.board-square--hs-red     { background: var(--color-red); }
+.board-square--hs-blue    { background: var(--color-blue); }
+.board-square--hs-gold    { background: var(--color-gold); }
+.board-square--hs-green   { background: var(--color-green); }
+.board-square--hs-celeste { background: var(--color-celeste); }
+.board-square--hs-purple  { background: var(--color-purple); }
+
+/* ── Center goal ────────────────────────────────────────────────── */
+.board-center {
+  grid-column: 7 / span 3;
+  grid-row: 7 / span 3;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.board-center-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.board-center-trophy {
+  position: relative;
+  font-size: min(4.6vmin, 26px);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10%); }
+}
+
+/* ── Pieces overlay ─────────────────────────────────────────────── */
+.pieces-overlay {
+  position: absolute;
+  inset: 3px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.pieces-overlay > .piece-slot {
+  pointer-events: auto;
+}
+
+.piece-slot {
+  position: absolute;
+  z-index: 10;
+  width: var(--piece-size);
+  will-change: left, top;
+}
+
+.piece-offset {
+  width: 100%;
+}
+
+/* Pawn piece */
+.piece {
+  width: 100%;
+  display: block;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: default;
+  position: relative;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.piece-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Movable piece: golden pulse ring + subtle bounce */
+.piece--movable {
+  cursor: pointer;
+}
+
+.piece--movable::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 64%;
+  width: 120%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  z-index: 0;
+  background: conic-gradient(
+    from 0deg,
+    #4d1013 0deg 70deg,
+    transparent 70deg 82deg,
+    #f2eaea 82deg 110deg,
+    transparent 110deg 122deg,
+    #4d1013 122deg 185deg,
+    transparent 185deg 197deg,
+    #f2eaea 197deg 225deg,
+    transparent 225deg 237deg,
+    #4d1013 237deg 300deg,
+    transparent 300deg 312deg,
+    #f2eaea 312deg 348deg,
+    transparent 348deg 360deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent 66%, #000 67%);
+  mask: radial-gradient(farthest-side, transparent 66%, #000 67%);
+  animation: ring-spin 1.6s linear infinite;
+  will-change: rotate;
+  pointer-events: none;
+}
+
+.piece--movable .piece-svg {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes ring-spin {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+
+.piece--movable .piece-svg {
+  animation: piece-hop 0.8s ease-in-out infinite;
+}
+
+@keyframes piece-hop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12%); }
+}
+
+/* Cell-by-cell travel */
+.piece--traveling .piece-svg {
+  animation: piece-travel-hop 0.17s ease-in-out infinite;
+}
+
+@keyframes piece-travel-hop {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-18%) scaleY(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piece--movable::before,
+  .piece--movable .piece-svg,
+  .piece--traveling .piece-svg,
+  .board-center-trophy {
+    animation: none;
+  }
+}
+
+/* Finished piece: shrunk into the center goal */
+.piece--finished {
+  opacity: 0.85;
+}
+.piece--finished .piece-svg {
+  transform: scale(0.62);
+  transform-origin: bottom center;
+}
+
+/* Responsive tuning */
+@media (min-width: 768px) {
+  .board-container {
+    width: min(90vw, 60svh, 560px);
+  }
+}
