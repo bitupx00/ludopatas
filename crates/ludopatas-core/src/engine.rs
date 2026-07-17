@@ -40,7 +40,7 @@ pub fn calculate_new_position(
     let exterior = topo.config.exterior_len as i16;
     let hs_len = topo.config.home_stretch_len as i16;
     let entry = topo.entry_index[color_idx];
-    let hs_entry = topo.home_stretch_entry[color_idx];
+    let _hs_entry = topo.home_stretch_entry[color_idx];
     let finish = exterior + hs_len; // virtual finish position
 
     if current == HOME_POS {
@@ -79,7 +79,7 @@ pub fn calculate_new_position(
         // since its entry point. A piece enters HS only after completing
         // nearly a full loop (exterior - 2 squares from entry).
         let entry = topo.entry_index[color_idx];
-        let hs_entry = topo.home_stretch_entry[color_idx];
+        let _hs_entry = topo.home_stretch_entry[color_idx];
 
         // Calculate ring distance from entry to current position (0-based)
         let traveled = if current >= entry {

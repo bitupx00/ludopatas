@@ -31,7 +31,11 @@ use wasm_bindgen::prelude::*;
 mod types;
 mod board;
 mod engine;
+mod ai;
+mod validation;
 
 pub use types::*;
 pub use board::*;
 pub use engine::*;
+pub use ai::*;
+pub use validation::*;

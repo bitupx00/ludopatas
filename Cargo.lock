@@ -1159,6 +1159,7 @@ dependencies = [
  "dashmap",
  "jsonwebtoken",
  "ludopatas-core",
+ "password-hash",
  "rand 0.8.7",
  "serde",
  "serde_json",
