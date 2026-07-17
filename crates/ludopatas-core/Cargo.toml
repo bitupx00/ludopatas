@@ -1,0 +1,34 @@
+[package]
+name = "ludopatas-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Game engine for Ludopatas — Ludo N-player (WASM + native)"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }
+rand = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+# WASM-only deps (gated by feature flag)
+wasm-bindgen = { version = "0.2", optional = true }
+ts-rs = { version = "10", optional = true }
+getrandom = { version = "0.2", features = ["js"], optional = true }
+
+[dev-dependencies]
+criterion = "0.5"
+
+[features]
+default = ["native"]
+native = []
+wasm = ["wasm-bindgen", "ts-rs", "getrandom"]
+
+[[bench]]
+name = "engine_bench"
+harness = false
