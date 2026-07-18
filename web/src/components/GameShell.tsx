@@ -1,20 +1,17 @@
-import { useEffect, useMemo } from 'react';
-import Board from './Board';
+import { useEffect } from 'react';
+import GameBoard from './GameBoard';
 import DiceDisplay from './DiceDisplay';
 import { useGameStore } from '../store/gameStore';
 import { useUIStore } from '../store/uiStore';
 import type { Difficulty } from '../engine/ai';
-import type { GameColor } from '../engine/types';
 
 export default function GameShell() {
   const phase = useGameStore(s => s.phase);
   const winner = useGameStore(s => s.winner);
   const state = useGameStore(s => s.state);
-  const topology = useGameStore(s => s.topology);
   const goHome = useGameStore(s => s.goHome);
   const playAgain = useGameStore(s => s.playAgain);
   const startLocalGame = useGameStore(s => s.startLocalGame);
-  const selectPiece = useGameStore(s => s.selectPiece);
   const playerSlots = useUIStore(s => s.playerSlots);
 
   // Start game when entering this screen
@@ -28,33 +25,6 @@ export default function GameShell() {
     }
   }, []);
 
-  // Build augmented pieces array for Board component
-  const movableIndices = useGameStore(s => s.movablePieceIndices)();
-  const boardPieces = useMemo(() => {
-    if (!state) return [];
-    return state.players.flatMap((player, pIdx) =>
-      player.pieces.map((piece, pieceIdx) => ({
-        ...piece,
-        _color: player.color as GameColor,
-        _playerId: player.id,
-        _isMovable: pIdx === state.current_player_index && movableIndices.includes(pieceIdx),
-      }))
-    );
-  }, [state, movableIndices]);
-
-  const handlePieceClick = (pieceId: string) => {
-    if (!state) return;
-    // Find which player and which piece index
-    for (let pIdx = 0; pIdx < state.players.length; pIdx++) {
-      for (let pieceIdx = 0; pieceIdx < state.players[pIdx].pieces.length; pieceIdx++) {
-        if (state.players[pIdx].pieces[pieceIdx].id === pieceId) {
-          selectPiece(pieceIdx);
-          return;
-        }
-      }
-    }
-  };
-
   if (!state) {
     return (
       <div className="flex items-center justify-center min-h-screen">
@@ -62,8 +32,6 @@ export default function GameShell() {
       </div>
     );
   }
-
-  const perspective = state.players[state.current_player_index]?.color ?? ('red' as GameColor);
 
   return (
     <div className="flex flex-col items-center min-h-screen bg-slate-950 p-2 gap-2">
@@ -122,10 +90,10 @@ export default function GameShell() {
             <div className="flex gap-1 mt-1">
               {player.pieces.map((p, i) => (
                 <span key={i} className="text-xs px-1.5 py-0.5 rounded" style={{
-                  backgroundColor: p.position === -1 ? '#334155' : p.position >= 0 && p.position >= (state.players.length <= 4 ? 52 : 78) ? '#22c55e' : `var(--color-${player.color}, #888)`,
+                  backgroundColor: p.position === -1 ? '#334155' : p.position >= (state.players.length <= 4 ? 57 : 83) ? '#22c55e' : `var(--color-${player.color}, #888)`,
                   color: '#fff',
                 }}>
-                  {p.position === -1 ? '🏠' : p.position >= 0 && p.position >= (state.players.length <= 4 ? 57 : 83) ? '🏁' : '♟️'}
+                  {p.position === -1 ? '🏠' : p.position >= (state.players.length <= 4 ? 57 : 83) ? '🏁' : '♟️'}
                 </span>
               ))}
             </div>
@@ -133,14 +101,9 @@ export default function GameShell() {
         ))}
       </div>
 
-      {/* Board */}
+      {/* Board — GameBoard auto-selects 4p cross or 6p hex */}
       <div className="w-full flex justify-center" style={{ maxWidth: 'min(100vw - 8px, 58svh, 560px)' }}>
-        <Board
-          pieces={boardPieces}
-          onPieceClick={handlePieceClick}
-          perspective={perspective}
-          topology={topology!}
-        />
+        <GameBoard />
       </div>
 
       {/* Dice + controls */}
