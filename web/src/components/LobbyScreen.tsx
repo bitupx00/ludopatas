@@ -25,7 +25,7 @@ export default function LobbyScreen() {
   }
 
   return (
-    <div className="flex flex-col items-center min-h-screen py-8 px-4 gap-6">
+    <div className="flex flex-col items-center min-h-screen py-8 px-4 gap-6" style={{ paddingBottom: 'max(2rem, env(safe-area-inset-bottom, 0px))' }}>
       {/* Header */}
       <div className="text-center">
         <h2 className="text-3xl font-bold text-slate-100">Sala de Espera</h2>

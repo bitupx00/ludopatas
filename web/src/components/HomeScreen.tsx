@@ -27,7 +27,7 @@ export default function HomeScreen() {
   }
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen gap-8 px-4">
+    <div className="flex flex-col items-center justify-center min-h-screen gap-8 px-4" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
       {/* Logo / Title */}
       <div className="text-center">
         <h1 className="text-6xl font-bold bg-gradient-to-r from-yellow-400 via-red-500 to-purple-500 bg-clip-text text-transparent">

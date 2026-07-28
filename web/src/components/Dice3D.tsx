@@ -115,12 +115,17 @@ export default function Dice3D({ value, rollSeq, canRoll, isBot, onRoll }: Dice3
 
   return (
     <div className="dice3d-area">
-      <motion.button
+      {/* Use motion.div + role=button instead of motion.button with disabled.
+       *  iOS Safari: disabled <button> still captures touch events through
+       *  framer-motion's whileTap, creating ghost taps that appear responsive
+       *  but never fire onClick. A plain div with role avoids this. */}
+      <motion.div
         className={`dice3d ${tappable ? 'dice3d--ready' : ''}`}
         onClick={handleTap}
         whileTap={tappable ? { scale: 0.9 } : {}}
+        role="button"
         aria-label="Roll dice"
-        disabled={!tappable}
+        tabIndex={tappable ? 0 : -1}
       >
         <div
           className="d3-cube"
@@ -131,7 +136,7 @@ export default function Dice3D({ value, rollSeq, canRoll, isBot, onRoll }: Dice3
           ))}
         </div>
         {tappable && <span className="dice3d-ring" />}
-      </motion.button>
+      </motion.div>
 
       <div className="dice3d-label-slot">
         <AnimatePresence mode="wait">

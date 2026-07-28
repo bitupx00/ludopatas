@@ -34,7 +34,7 @@ export default function GameShell() {
   }
 
   return (
-    <div className="flex flex-col items-center min-h-screen bg-slate-950 p-2 gap-2">
+    <div className="flex flex-col items-center min-h-screen bg-slate-950 p-2 gap-2" style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}>
       {/* Top bar */}
       <div className="flex items-center justify-between w-full max-w-2xl px-2">
         <button
